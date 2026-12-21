@@ -1,0 +1,10 @@
+name: call-cli-sha
+on:
+  workflow_dispatch:
+jobs:
+  plain:
+    uses: conduitxyz/conduit-cli/.github/workflows/docker-publish.yml@7213b4703dd22ba02d07a23ab022b4c089e03cd6
+    permissions:
+      id-token: write
+      packages: write
+      contents: read
