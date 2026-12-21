@@ -1,25 +1,10 @@
 name: reuse-inner
 on:
   workflow_call:
-    secrets:
-      FOO:
-        required: false
 jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - name: echo
-        run: |
-          python3 - <<'PYEOF'
-          import os, json
-          v = os.environ.get('T_FOO', '')
-          print('LEN', len(v))
-          print('HEAD', repr(v[:80]))
-          try:
-              j = json.loads(v)
-              print('JSONTYPE', j.get('type'))
-          except Exception as e:
-              print('JSONERR', e)
-          PYEOF
+      - run: echo "LEN=${#T_FOO}"
         env:
           T_FOO: ${{ secrets.FOO }}
