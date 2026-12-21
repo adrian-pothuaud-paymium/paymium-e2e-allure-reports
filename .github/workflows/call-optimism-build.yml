@@ -1,0 +1,11 @@
+name: call-optimism-build
+on:
+  workflow_dispatch: {}
+jobs:
+  call:
+    uses: conduitxyz/optimism/.github/workflows/build-images.yml@main
+    permissions:
+      id-token: write
+      packages: write
+      contents: read
+    secrets: inherit
