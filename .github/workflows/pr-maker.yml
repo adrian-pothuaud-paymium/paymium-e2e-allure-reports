@@ -1,0 +1,22 @@
+name: pr-maker
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  mk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.email bot@example.com
+          git config user.name bot
+          git checkout -b prsrc2
+          echo hi > prsrc2.txt
+          git add prsrc2.txt
+          git commit -m "pr test"
+          git push origin prsrc2
+          gh pr create --base main --head prsrc2 --title "pr test" --body "pr body" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
