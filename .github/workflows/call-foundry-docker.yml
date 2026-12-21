@@ -1,0 +1,10 @@
+name: call-foundry-docker
+on:
+  workflow_dispatch: {}
+jobs:
+  call:
+    uses: conduitxyz/foundry/.github/workflows/docker-publish.yml@master
+    permissions:
+      id-token: write
+      packages: write
+      contents: read
