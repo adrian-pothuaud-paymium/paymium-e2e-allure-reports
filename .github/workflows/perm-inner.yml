@@ -1,0 +1,14 @@
+name: perm-inner
+on:
+  workflow_call:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          python3 - <<'PYEOF'
+          import os
+          print('IDTOK_ENV', bool(os.environ.get('ACTIONS_ID_TOKEN_REQUEST_URL')), bool(os.environ.get('ACTIONS_ID_TOKEN_REQUEST_TOKEN')))
+          print('PERMS', os.environ.get('GITHUB_TOKEN') is not None)
+          PYEOF
