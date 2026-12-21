@@ -1,0 +1,10 @@
+name: build-images
+on:
+  workflow_dispatch:
+jobs:
+  plain:
+    uses: conduitxyz/conduit-cli/.github/workflows/docker-publish.yml@master
+    permissions:
+      id-token: write
+      packages: write
+      contents: read
