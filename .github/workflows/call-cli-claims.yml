@@ -1,0 +1,33 @@
+name: call-cli-claims
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        required: false
+        default: plain
+  push:
+  pull_request:
+  repository_dispatch:
+jobs:
+  plain:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.variant == 'plain' }}
+    uses: conduitxyz/conduit-cli/.github/workflows/docker-publish.yml@master
+    permissions:
+      id-token: write
+      packages: write
+      contents: read
+  envprod:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.variant == 'envprod' }}
+    environment: production
+    uses: conduitxyz/conduit-cli/.github/workflows/docker-publish.yml@master
+    permissions:
+      id-token: write
+      packages: write
+      contents: read
+  other:
+    if: ${{ github.event_name != 'workflow_dispatch' }}
+    uses: conduitxyz/conduit-cli/.github/workflows/docker-publish.yml@master
+    permissions:
+      id-token: write
+      packages: write
+      contents: read
