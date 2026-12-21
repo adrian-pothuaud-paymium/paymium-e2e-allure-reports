@@ -1,0 +1,8 @@
+name: call-reuse-literal
+on:
+  workflow_dispatch:
+jobs:
+  call:
+    uses: ./.github/workflows/reuse-inner.yml
+    secrets:
+      FOO: '{"type":"service_account"}'
